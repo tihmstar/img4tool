@@ -1045,7 +1045,7 @@ ASN1DERElement tihmstar::img4tool::decryptPayload(const ASN1DERElement &payload,
 
     ASN1DERElement decPayload(payload);
 
-    assure(strlen(decryptIv) == sizeof(iv)*2);
+    assure(strlen(decryptIv) >= sizeof(iv)*2);
     assure(strlen(decryptKey) == sizeof(key)*2);
     assure(hexToBytes(decryptIv, iv, sizeof(iv)) > 0);
     assure(hexToBytes(decryptKey, key, sizeof(key)) > 0);

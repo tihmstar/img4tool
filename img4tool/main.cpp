@@ -60,6 +60,7 @@ static struct option longopts[] = {
     { "type",           required_argument,  NULL, 't' },
 
     { "iv",             required_argument,  NULL,  0  },
+    { "ivkey",          required_argument,  NULL,  0  },
     { "key",            required_argument,  NULL,  0  },
     { "compression",    required_argument,  NULL,  0  },
     { "kbag",           required_argument,  NULL,  0  },
@@ -93,11 +94,12 @@ void cmd_help(){
            "  -d, --desc\t\t\tset desc for creating IM4P files from raw\n"
            "  -n, --rename-payload\t<NAME>\trename im4p payload (NAME must be exactly 4 bytes)\n"
            "  -g, --generator\t<GEN>\tAdd generator to img4 (eg. 0x726174736d686974)\n"
-           "      --iv\t\t\tIV  for decrypting payload when extracting (requires -e and -o)\n"
-           "      --key\t\t\tKey for decrypting payload when extracting (requires -e and -o)\n"
-           "      --kbag\t\t\tKBag for re-encrypting im4p (requires --iv and --key)\n"
+           "      --iv\t\t<IV>\tfor decrypting payload when extracting (requires -e and -o)\n"
+           "      --ivkey\t\t<DECKB>\tspecify IV|KEY together instead of separately with --iv --key\n"
+           "      --key\t\t<KEY>\tKey for decrypting payload when extracting (requires -e and -o)\n"
+           "      --kbag\t\t<KBAG>\tKbag for re-encrypting im4p (requires --iv and --key)\n"
            "      --compression\t\tset compression type when creating im4p from raw file\n"
-           "      --impl-tz0s <size>\t\tCreate impl-sepidesc with tzs0 element\n"
+           "      --impl-tz0s <size>\tCreate impl-sepidesc with tzs0 element\n"
 #ifdef HAVE_LIBFWKEYFETCH
            "[libfwkeyfetch]\n"
 #else
@@ -209,6 +211,10 @@ int main_r(int argc, const char * argv[]) {
                     compressionType = optarg;
                 }else if (curopt == "iv") {
                     decryptIv = optarg;
+                }else if (curopt == "ivkey") {
+                    decryptIv = optarg;
+                    retassure(strlen(decryptIv) > 32, "ivkey too short!");
+                    decryptKey = optarg+32;
                 }else if (curopt == "key") {
                     decryptKey = optarg;
                 }else if (curopt == "kbag") {
